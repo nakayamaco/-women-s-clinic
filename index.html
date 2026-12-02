@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>からだ相談メモ｜産婦人科に行く前に</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f3fa;--card:#fff;--ink:#1f2a37;--sub:#5b6676;--line:#e1deec;--accent:#0f7c8a;--accent-ink:#fff;--hi:#e0516f;--hi-bg:#fde8ee;--ok-bg:#e3f4f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171f;--card:#1f2230;--ink:#eceef5;--sub:#a3abbb;--line:#32364a;--accent:#4fc3d1;--accent-ink:#0c1a1d;--hi:#ff8aa5;--hi-bg:#3a2030;--ok-bg:#183034}}
+:root[data-theme="dark"]{--bg:#15171f;--card:#1f2230;--ink:#eceef5;--sub:#a3abbb;--line:#32364a;--accent:#4fc3d1;--accent-ink:#0c1a1d;--hi:#ff8aa5;--hi-bg:#3a2030;--ok-bg:#183034}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;line-height:1.75;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:1.7rem;line-height:1.35;margin:12px 0 8px;font-weight:700}
+.lead{color:var(--sub);margin:0 0 16px}
+.priv{display:flex;gap:10px;align-items:flex-start;background:var(--ok-bg);border-radius:14px;padding:12px 14px;font-size:.9rem;margin-bottom:18px}
+nav{display:flex;gap:6px;background:var(--line);padding:4px;border-radius:999px;margin-bottom:18px}
+nav button{flex:1;border:0;background:transparent;color:var(--sub);font:inherit;font-weight:500;padding:9px 6px;border-radius:999px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--card);color:var(--ink);font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section.panel[hidden]{display:none}
+h2{font-size:1.1rem;margin:22px 0 4px}
+.note{font-size:.85rem;color:var(--sub);margin:0 0 10px}
+.chk{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.chk input{margin-top:5px;width:20px;height:20px;accent-color:var(--accent);flex:none}
+.chk:has(input:checked){border-color:var(--accent);background:var(--ok-bg)}
+.chk.urgent:has(input:checked){border-color:var(--hi);background:var(--hi-bg)}
+.result{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border:2px solid var(--accent);border-radius:18px;padding:14px 16px;margin-top:18px;box-shadow:0 6px 24px rgba(0,0,0,.14)}
+.result.urgent{border-color:var(--hi)}
+.result b{font-size:1.05rem}
+.result p{margin:4px 0 0;font-size:.92rem}
+.btn{display:inline-block;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;padding:10px 18px;border-radius:999px;cursor:pointer;margin-top:10px}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.memo{background:var(--card);border:2px dashed var(--accent);border-radius:16px;padding:14px 16px;margin-top:14px}
+.memo ul{margin:6px 0;padding-left:1.2em}
+.memo textarea{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:64px;margin-top:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:0 14px}
+summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--accent)}
+details[open] summary::after{content:"－"}
+details p{margin:0 0 14px;color:var(--sub)}
+.step{display:flex;gap:12px;margin-bottom:12px}
+.step i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-style:normal;font-weight:700}
+.step p{margin:0}
+.fact{background:var(--card);border-radius:16px;padding:14px 16px;margin:16px 0;border-left:6px solid var(--hi)}
+.fact strong{font-size:1.4rem;color:var(--hi)}
+footer{font-size:.78rem;color:var(--sub);margin-top:34px}
+footer a{color:var(--accent)}
+nav button{font-size:.88rem;padding:9px 2px}
+.tip{background:var(--ok-bg);border-radius:14px;padding:12px 14px;font-size:.9rem;margin-bottom:12px}
+.area{font-size:1rem;margin:18px 0 8px}
+.cl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.cl b{display:block;font-size:1.05rem}
+.cl small{display:block;color:var(--sub);margin:2px 0 8px}
+.cl .acts{display:flex;gap:8px;flex-wrap:wrap}
+.cl a{flex:1 1 130px;text-align:center;text-decoration:none;font-weight:700;padding:11px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.cl a.map{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>生理つらい、これって普通？<br>産婦人科、行ってもいいのかな…</h1>
+<p class="lead">そのモヤモヤ、1分でチェックしてみよう。うまく話せるか不安でも、診察で見せられるメモが作れるよ。気になったら、そのまま電話やマップもできる。</p>
+<div class="priv"><span aria-hidden="true">🔒</span><span>チェックした内容は、このページの中だけ。送信も保存もされないから、親や友だちにバレないよ。画面を閉じれば消えます。</span></div>
+
+<nav role="tablist" aria-label="メニュー">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1">チェック</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2">不安Q&amp;A</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3">行き方</button>
+<button role="tab" id="t4" aria-selected="false" aria-controls="p4">病院</button>
+</nav>
+
+<section class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+<p class="note">当てはまるものをタップするだけ。いまは症状がなくても、相談していいんだよ。</p>
+<h2>生理のこと</h2>
+<div id="list1"></div>
+<h2>気になる症状・相談</h2>
+<div id="list2"></div>
+
+<div class="result" id="result" aria-live="polite"></div>
+
+<div class="memo" id="memo" hidden>
+<b>診察で見せられる受診メモ</b>
+<p class="note">うまく話せるか不安なときは、この画面を見せるだけでもOKです。</p>
+<ul id="memoList"></ul>
+<label class="note" for="extra">ほかに伝えたいこと（任意）</label>
+<textarea id="extra" placeholder="例：いつごろから／どのくらいつらいか／最後の生理の始まった日"></textarea>
+<button class="btn ghost" id="copy">メモをコピー</button>
+<span class="note" id="copied" role="status"></span>
+</div>
+
+<div class="fact"><strong>約6割</strong>が、10〜18歳のころに女性特有の悩みがあったと回答。<br>でも相談した人は半数。多くの人が「いずれ治る」と思って迷っていました。<br><span class="note">令和7年度こども家庭庁調査（15〜30歳女性 9,287名）</span></div>
+</section>
+
+<section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+<p class="note">気になるところをタップしてください。</p>
+<div id="qa"></div>
+</section>
+
+<section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+<p class="note">はじめてでも、この順番で大丈夫です。</p>
+<div class="step"><i>1</i><p><b>探す</b><br>家から通いやすい「産婦人科・婦人科・レディースクリニック」から選びます。「病院」タブから、電話やマップをすぐ開けるよ。女性医師を選べるか、思春期の診療をしているかは、ホームページで確認できることがあります。</p></div>
+<div class="step"><i>2</i><p><b>問い合わせ・予約</b><br>「一人で行ける？」「費用は？」「女性医師がいい」など、気になることは電話や予約のときに聞いてOK。</p></div>
+<div class="step"><i>3</i><p><b>誰かに話してみる</b><br>はじめに相談した相手は、保護者が約7割でした。話しにくいときは、保健室の先生に話してみる方法もあります。</p></div>
+<div class="step"><i>4</i><p><b>当日</b><br>まずは話を聞くところから。この画面のメモを見せてもOK。いやなことは断れて、途中でやめることもできます。</p></div>
+<div class="step"><i>5</i><p><b>終わったら</b><br>原因や対処法が分かった、不安が軽くなったという人が多くいます。</p></div>
+<p><a class="btn ghost" href="https://precon.cfa.go.jp/" target="_blank" rel="noopener">こども家庭庁「はじめようプレコンセプションケア」</a></p>
+</section>
+
+<section class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+<p class="note">石川県の産婦人科（連携医療機関）の一覧です。「電話する」「マップ」をタップすると、そのまま開きます。</p>
+<div class="tip">📞 電話では「高校生です」「一人で行けますか？」「女性の先生がいいです」「費用はどれくらい？」と聞いてOK。予約が必要かも聞いてみよう。</div>
+<div id="clinics"></div>
+<p class="note">※ 石川県の令和8年2月1日付の一覧をもとにしています。診療時間や受付状況は変わることがあるので、行く前に電話で確認してね。</p>
+</section>
+
+<footer>
+このページは「令和7年度 こども家庭庁 子ども・子育て支援等推進調査研究事業『思春期のこどもが安心して産婦人科を受診できる環境づくりのための調査研究』報告書」（PwCコンサルティング合同会社）の「産婦人科受診チェックリスト」「診察Q&amp;A」をもとにした情報提供で、診断をするものではありません。からだの具合が悪いときや急ぐときは、医療機関に相談してください。
+</footer>
+</main>
+
+<script>
+var L1=["生理痛がつらい、がまんしている","生理の出血量が多い（夜用ナプキンを1-2時間おきに交換する）","生理の量が少ない（量が多い日でもナプキンを交換なしで過ごせる）","生理周期が不安定（正常な生理周期は24-38日）","15歳を過ぎても生理が一度も来ない","2、3か月生理が来ないことがある","生理前にイライラや気分の落ち込みなど気持ちの変化がある","生理前の眠気・腰痛、むくみ、肌荒れなどの症状が出る","生理の時期をずらせるか相談したい"];
+var L2=[["外陰部にかゆみ・ブツブツなどのできものがある",0],["おりものの匂いがきつい／いつもと違う状態のおりものが出る",0],["パートナーが性感染症だった",0],["妊娠したかもしれない",1],["避妊の方法について知りたい",0],["緊急避妊（アフターピル）について知りたい",1]];
+var QA=[["産婦人科ってどんなところ？","生理のこと（生理痛がつらい、周期がバラバラ、出血が長く続くなど）、妊娠のこと、性感染症のこと、その他の体の変化や不安などを気軽に相談できる場所です。"],["どんなときに行けばいい？","症状の有無に関わらず、自分の体のことで心配なことがあるときに行きましょう。相談だけも歓迎です。"],["未成年でも行っていい？","年齢に関係なく受診できます。赤ちゃんを産む人だけでなく、小学生や中学生、高校生も行っていいところです。"],["性経験がなくても行っていい？","もちろん大丈夫です。性経験の有無は関係ありません。"],["親と一緒じゃないとダメ？","一人での受診が可能な産婦人科もあります。医療機関に問い合わせてみましょう。"],["親に内緒で行ったらバレる？","年齢や状況にもよりますが、まずは「内緒にしたい」と医療機関に相談してみてください。"],["費用はどれくらい？","気になる場合は、医療機関に問い合わせる、医療機関のホームページを見る、住んでいる市区町村の窓口に相談する、などしてみましょう。"],["産婦人科に行くのは特別なこと？","いいえ。体調が悪いときに内科に行くのと同じです。自分の体を大切にする一歩です。"],["正常な生理の目安は？","24〜38日ごとに来て、3〜7日続き、痛みや出血で日常生活に大きく困らないことです。生理痛がつらい、周期がバラバラ、出血が長く続くなどがあれば相談しましょう。"],["生理中は受診しないほうがいい？","生理中に関係なく、いつでも受診できます。"],["どんなことを聞かれる？","悩んでいること、具体的な体の変化や今の状態、痛みの程度を聞かれます。答えにくいことは無理に答える必要はありません。"],["うまく話せるか不安です","話したいときに話せることを話してください。「生理がつらい」「お腹がいたい」だけで十分伝わります。このページの受診メモも使えます。"],["診察って何をする？","まずは話を聞くことから始まります。体を見たり触れたりするのは、必要なときだけです。途中で気持ちが変わったり、苦痛を伴ったり、不安になったりしたら、いつでもやめることができます。"],["性器の診察ってかならずある？","いきなり性器の診察をすることはありません。体の診察がいやな場合は、最初から断ってもいいし、途中でやめることもできます。"],["どんな治療がある？","症状や困りごとによってさまざまで、必ずしも薬による治療や検査をするわけではありません。生理痛が重いときや生理が不規則なときに効く低用量ピルというお薬を使うこともあります。"]];
+var items=[];
+function mk(host,text,urgent){var l=document.createElement("label");l.className="chk"+(urgent?" urgent":"");var c=document.createElement("input");c.type="checkbox";c.addEventListener("change",upd);var s=document.createElement("span");s.textContent=text;l.appendChild(c);l.appendChild(s);host.appendChild(l);items.push({c:c,t:text,u:urgent});}
+L1.forEach(function(t){mk(document.getElementById("list1"),t,0)});
+L2.forEach(function(a){mk(document.getElementById("list2"),a[0],a[1])});
+QA.forEach(function(q){var d=document.createElement("details");var s=document.createElement("summary");s.textContent=q[0];var p=document.createElement("p");p.textContent=q[1];d.appendChild(s);d.appendChild(p);document.getElementById("qa").appendChild(d)});
+function upd(){
+ var on=items.filter(function(i){return i.c.checked});
+ var urg=on.some(function(i){return i.u});
+ var r=document.getElementById("result");r.className="result"+(urg?" urgent":"");
+ var memo=document.getElementById("memo");
+ if(!on.length){r.innerHTML="<b>いまのところチェックなし</b><p>症状がなくても、気になることがあれば相談できます。「不安Q&amp;A」も見てみてね。</p>";memo.hidden=true;return;}
+ var msg=urg?"<b>できるだけ早めに、医療機関に相談してみよう</b><p>妊娠の可能性や緊急避妊は、時間がたつほど選べる方法が限られます。早めに産婦人科へ。迷ったら、まず電話で聞いてみてください。</p>":"<b>"+on.length+"個チェック。相談してみよう</b><p>産婦人科では、痛みや不調をやわらげる方法を一緒に考えてくれます。早めの相談は、将来の健康にもつながります。</p>";
+ r.innerHTML=msg+'<a class="btn" href="#memo" id="toMemo">受診メモを見る</a>';
+ document.getElementById("toMemo").addEventListener("click",function(e){e.preventDefault();memo.scrollIntoView({behavior:"smooth",block:"start"})});
+ var ul=document.getElementById("memoList");ul.innerHTML="";
+ on.forEach(function(i){var li=document.createElement("li");li.textContent=i.t;ul.appendChild(li)});
+ memo.hidden=false;
+}
+document.getElementById("copy").addEventListener("click",function(){
+ var t="【受診メモ】\n"+items.filter(function(i){return i.c.checked}).map(function(i){return "・"+i.t}).join("\n");
+ var e=document.getElementById("extra").value.trim();if(e)t+="\n\n"+e;
+ var m=document.getElementById("copied");
+ try{navigator.clipboard.writeText(t).then(function(){m.textContent="コピーしました"},function(){m.textContent="コピーできませんでした。画面を見せてください"})}catch(x){m.textContent="コピーできませんでした。画面を見せてください"}
+});
+var tabs=document.querySelectorAll("nav button");
+tabs.forEach(function(b){b.addEventListener("click",function(){
+ tabs.forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on});
+ window.scrollTo({top:0})})});
+var CL=[["金沢市",[["鈴木レディスホスピタル","金沢市寺町2丁目8-36","076-242-3155"],["浅ノ川総合病院","金沢市小坂町中83","076-252-2101"],["めぐみクリニック","金沢市近岡町345-1","076-237-1135"]]],["加賀・小松",[["加賀市医療センター","加賀市作見町リ36","0761-72-1188"],["あらきクリニック","小松市若杉町95","0761-22-0301"],["恵愛みらいクリニック","小松市光町1-1","0761-24-6111"]]],["白山・内灘",[["恵愛会松南病院","白山市若宮3丁目63","076-275-7611"],["つねファミリークリニック","河北郡内灘町白帆台2丁目1","076-286-1230"]]],["七尾・輪島",[["恵寿総合病院","七尾市富岡町94","0767-52-3211"],["山田産婦人科医院","七尾市御祓町ホ部6-16","0767-52-3035"],["市立輪島病院","輪島市山岸町は1-1","0768-22-2222"]]]];
+var ch=document.getElementById("clinics");
+CL.forEach(function(g){var h=document.createElement("h2");h.className="area";h.textContent=g[0];ch.appendChild(h);
+ g[1].forEach(function(c){var d=document.createElement("div");d.className="cl";
+  var b=document.createElement("b");b.textContent=c[0];var s=document.createElement("small");s.textContent=c[1];
+  var w=document.createElement("div");w.className="acts";
+  var t=document.createElement("a");t.href="tel:"+c[2].replace(/-/g,"");t.textContent="📞 電話する "+c[2];
+  var m=document.createElement("a");m.className="map";m.target="_blank";m.rel="noopener";m.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("石川県"+c[1]+" "+c[0]);m.textContent="🗺 マップ";
+  w.appendChild(t);w.appendChild(m);d.appendChild(b);d.appendChild(s);d.appendChild(w);ch.appendChild(d)})});
+upd();
+</script>
+</body>
+</html>
